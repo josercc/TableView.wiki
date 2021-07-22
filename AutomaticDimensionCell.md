@@ -5,6 +5,7 @@
 <dd>
 
 自动计算高度协议
+如果想让`UITableViewCell`支持自动计算高度，则需要实现`AutomaticDimensionCell`协议
 
 ``` swift
 public protocol AutomaticDimensionCell: UITableViewCell 
@@ -24,6 +25,8 @@ public protocol AutomaticDimensionCell: UITableViewCell
 <dl>
 <dt><code>canImport(UIKit)</code></dt>
 <dd>
+
+实现自动计算高度关联内容
 
 ``` swift
 var ad:AutomaticDimension 
@@ -59,6 +62,10 @@ func needReloadHeight()
 func reloadHeight(completionHandle:@escaping AutomaticDimension.ReloadCellHeightCompletion) 
 ```
 
+#### Parameters
+
+  - completionHandle: 刷新完毕的回掉
+
 </dd>
 </dl>
 
@@ -68,7 +75,7 @@ func reloadHeight(completionHandle:@escaping AutomaticDimension.ReloadCellHeight
 <dt><code>canImport(UIKit)</code></dt>
 <dd>
 
-设置底部视图的约束
+设置底部视图的约束 初始化和更新`self.ad.view`约束
 
 ``` swift
 func setBottomViewConstraints(constraints:AutomaticDimension.Constraints) 

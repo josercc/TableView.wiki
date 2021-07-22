@@ -4,6 +4,8 @@
 <dt><code>canImport(UIKit)</code></dt>
 <dd>
 
+表格的`Group`对象
+
 ``` swift
 public class Group 
 ```
@@ -19,9 +21,15 @@ public class Group
 <dt><code>canImport(UIKit)</code></dt>
 <dd>
 
+在`Group`添加`Cell`
+
 ``` swift
 public typealias AddCellBlock = (_ cell:Cell) -> Void
 ```
+
+#### Parameters
+
+  - cell: 添加的`Cell`对象
 
 </dd>
 </dl>
@@ -32,9 +40,15 @@ public typealias AddCellBlock = (_ cell:Cell) -> Void
 <dt><code>canImport(UIKit)</code></dt>
 <dd>
 
+在`Group`添加`Header`或者`Footer`
+
 ``` swift
 public typealias AddHeaderFooterBlock = (_ headerFooter:HeaderFooter) -> Void
 ```
+
+#### Parameters
+
+  - headerFooter: 添加的`Header`或者`Footer`对象
 
 </dd>
 </dl>
@@ -121,6 +135,7 @@ public func addCell<C:UITableViewCell>(_ type:C.Type,
 
   - type: 对应`UITableViewCell`或者子类的类型
   - block: 配置`Cell`
+  - identifier: 自定义标识符 默认为`UITableViewCell`对象类型的类名
 
 </dd>
 </dl>
@@ -135,14 +150,15 @@ public func addCell<C:UITableViewCell>(_ type:C.Type,
 
 ``` swift
 public func addHeader<HF:UITableViewHeaderFooterView>(_ type:HF.Type,
-                                                             _ block:AddHeaderFooterBlock,
-                                                             identifier:String = "\(HF.self)") 
+                                                              _ block:AddHeaderFooterBlock,
+                                                              identifier:String = "\(HF.self)") 
 ```
 
 #### Parameters
 
   - type: 对应`UITableViewHeaderFooterView`或者子类的类型
-  - block: 配置`HeaderFooter`
+  - block: 配置`Header`闭包
+  - identifier: 自定义标识符 默认为`UITableViewHeaderFooterView`对象的类名
 
 </dd>
 </dl>
@@ -157,14 +173,15 @@ public func addHeader<HF:UITableViewHeaderFooterView>(_ type:HF.Type,
 
 ``` swift
 public func addFooter<HF:UITableViewHeaderFooterView>(_ type:HF.Type,
-                                                             _ block:AddHeaderFooterBlock,
-                                                             identifier:String = "\(HF.self)") 
+                                                              _ block:AddHeaderFooterBlock,
+                                                              identifier:String = "\(HF.self)") 
 ```
 
 #### Parameters
 
   - type: `UITableViewHeaderFooterView`或者子类类型
-  - block: 配置`HeaderFooter`
+  - block: 配置`Footer`
+  - identifier: 自定义标识符 默认为`UITableViewHeaderFooterView`对象的类名
 
 </dd>
 </dl>

@@ -22,9 +22,15 @@ public class TableView
 <dt><code>canImport(UIKit)</code></dt>
 <dd>
 
+添加一个`Group`
+
 ``` swift
 public typealias AddGroupBlock = (_ group:Group) -> Void
 ```
+
+#### Parameters
+
+  - group: 添加的分组
 
 </dd>
 </dl>
@@ -47,6 +53,7 @@ public init(tableView:UITableView,
 #### Parameters
 
   - tableView: 需要数据托管的`UITableView`
+  - dataSource: 自定义数据源对象 默认为空，则为默认的代理实现
 
 </dd>
 </dl>
